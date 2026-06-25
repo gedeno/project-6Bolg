@@ -24,11 +24,11 @@ from rest_framework_simplejwt.views import(
 )
 
 urlpatterns = [
-    
+
     path('admin/', admin.site.urls),
     path('',include("main.urls")),
     path('auth/', include('rest_framework.urls')),
-    path('appi/token/',TokenObtainPairView.as_view(),name='token_obtaind_pair'),
+    path('api/token/',TokenObtainPairView.as_view(),name='token_obtaind_pair'),
     path('api/token/refresh/',TokenRefreshView.as_view())
 
 ]+static(settings.MEDIA_URL , document_root = settings.MEDIA_ROOT )
