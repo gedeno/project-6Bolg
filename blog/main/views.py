@@ -4,12 +4,14 @@ from rest_framework.generics import ListAPIView ,ListCreateAPIView ,RetrieveUpda
 from django.contrib.auth.models import User
 from .serializers import serializersUser , serializersComment ,serializersUserpost
 from .models import UserPosts , Comment
+from rest_framework.permissions import IsAuthenticated
 # Create your views here.
 
 
 class CreateuserApiView(ListCreateAPIView):
     queryset = User.objects.all()
     serializer_class = serializersUser
+    
     def post(self, request, *args, **kwargs):
         print(request.data)
         return super().post(request, *args, **kwargs)
@@ -19,3 +21,11 @@ class CreateuserpostApiView(ListCreateAPIView):
     def perform_create(self, serializer):
         if serializer.is_valid():
             serializer.save(owner = self.request.user)
+            print(self.request.user)
+class CommentApisection(ListCreateAPIView):
+    queryset = Comment.objects.all()
+    serializer_class = serializersComment
+    def perform_create(self, serializer):
+        if serializer.is_valid():
+            serializer.save(self,serializer)
+            print(self.request.user)
