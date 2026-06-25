@@ -1,1 +1,7 @@
 from django.urls import path
+from .import views
+ 
+urlpatterns = [
+    path("Register/" , views.CreateuserApiView.as_view()),
+    path("posts/",views.CreateuserpostApiView.as_view())
+]
