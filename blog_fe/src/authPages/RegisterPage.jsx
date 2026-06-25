@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom"
-import api from "/..authPages/api"
+import api from "./api";
 import { ACCESS_TOKEN,REFRESH_TOKEN } from "./constants";
 import axios from "axios";
 
@@ -24,7 +24,7 @@ export default function RegisterPage(){
     axios.post('http://127.0.0.1:8000/Register/',FormData)
     .then((response) => {
         setSuccess('account reated in successfully!!!  go to login page')
-        setTimeout(()=> navigate('/'),2000)
+        setTimeout(()=> navigate('/home'),2000)
     })
     .catch((error) => {
         setError("Registration is failed")

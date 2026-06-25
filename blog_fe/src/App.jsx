@@ -7,13 +7,15 @@ function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <>
+    <><h1>hellow</h1>
+    <div>well come</div>
       <BrowserRouther>
         <Routes>
           <Route path='/Register'><RegisterPage/> </Route>
-          <Route path='/' ><Homepage/></Route>
+          <Route path='/home' ><Homepage/></Route>
         </Routes>
       </BrowserRouther>
+      
     </>
   )
 }
