@@ -27,5 +27,5 @@ class CommentApisection(ListCreateAPIView):
     serializer_class = serializersComment
     def perform_create(self, serializer):
         if serializer.is_valid():
-            serializer.save(self,serializer)
+            serializer.save(owner = self.request.user)
             print(self.request.user)
