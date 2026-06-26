@@ -11,25 +11,24 @@ export default function RegisterPage(){
     
     const inputChangeHandler = (e) =>{
         setFormData({
-            ...FormData,
+            ...fromData,
             [e.target.name ] :e.target.value
         })
     }
     const navigate = useNavigate()
 
     const formsubmitHandler = (e) => {
-
-   
-    e.preventDefault()
-    axios.post('http://127.0.0.1:8000/Register/',FormData)
-    .then((response) => {
-        setSuccess('account reated in successfully!!!  go to login page')
-        setTimeout(()=> navigate('/home'),2000)
-    })
-    .catch((error) => {
-        setError("Registration is failed")
-        console.log(error)
-    })
+        e.preventDefault()
+        axios.post('http://127.0.0.1:8000/Register/',fromData)
+        .then((response) => {
+            setSuccess('account reated in successfully!!!  go to login page')
+            setTimeout(()=> navigate('/login'),2000)
+            console.log(response.data)
+        })
+        .catch((error) => {
+            setError("Registration is failed")
+            console.log(error)
+        })
     }
     return(
         <>
