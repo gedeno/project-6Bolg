@@ -2,17 +2,17 @@ from rest_framework import serializers
 from .models import UserPosts , Comment
 from django.contrib.auth.models import User
 
-class serializersUserpost(serializers.ModelSerializer):
+class SerializersUserpost(serializers.ModelSerializer):
     class Meta:
         model = UserPosts
         fields = "__all__"
         extra_kwargs =  {'owner' : {'write_only':True}}
-class serializersComment(serializers.ModelSerializer):
+class SerializersComment(serializers.ModelSerializer):
     class Meta:
         model = Comment
         fields = ["usercomment" , "userposts" , "owner"]
 
-class serializersUser(serializers.ModelSerializer):
+class SerializersUser(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id" , 'username' , "password"]
