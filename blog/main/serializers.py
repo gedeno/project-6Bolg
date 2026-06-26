@@ -6,11 +6,12 @@ class SerializersUserpost(serializers.ModelSerializer):
     class Meta:
         model = UserPosts
         fields = "__all__"
-        extra_kwargs =  {'owner' : {'write_only':True}}
+        extra_kwargs =  {'owner' : {'read_only':True},'likes' : {'read_only':True}}
 class SerializersComment(serializers.ModelSerializer):
     class Meta:
         model = Comment
         fields = ["usercomment" , "userposts" , "owner"]
+        extra_kwargs =  {'owner' : {'read_only':True},'userposts' : {'read_only':True}}
 
 class SerializersUser(serializers.ModelSerializer):
     class Meta:

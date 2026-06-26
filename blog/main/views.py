@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from .serializers import SerializersUser , SerializersComment ,SerializersUserpost
 from .models import UserPosts , Comment
 from rest_framework.permissions import IsAuthenticated , AllowAny
+from rest_framework.response import Response
 # Create your views here.
 
 
@@ -18,19 +19,34 @@ class CreateuserApiView(ListCreateAPIView):
 class CreateuserpostApiView(ListCreateAPIView):
     queryset = UserPosts.objects.all()
     serializer_class = SerializersUserpost
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        print(request.data)
+        serializer =  SerializersUserpost(data =self.request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(owner = self.request.user)
+        return Response(serializer.data)
+
     def perform_create(self, serializer):
+        print(self.request.user)
         if serializer.is_valid():
             serializer.save(owner = self.request.user)
-            print(self.request.user)
 class CommentApisection(ListCreateAPIView):
     queryset = Comment.objects.all()
     serializer_class = SerializersComment
-    #ermission_classes = [AllowAny]
-    def perform_create(self, serializer):
-        if serializer.is_valid():
-            serializer.save(owner = self.request.user)
-            print(self.request.user)
+    permission_classes = [IsAuthenticated]
+
+    def get_post(self):
+        return UserPosts.objects.get(id=self.kwargs['pk'])
+    
+    def post(self, request, *args, **kwargs):
+        print(self.request.data)
+        serializer =  SerializersComment(data =self.request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(owner = self.request.user, userposts=self.get_post())
+        return Response(serializer.data)
+    
 class PostlistApiview(ListAPIView):
     queryset =  UserPosts.objects.all()
     serializer_class = SerializersUserpost
