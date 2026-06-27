@@ -63,6 +63,7 @@ class PostlistApiview(ListAPIView):
     def get_queryset(self):
         posts = UserPosts.objects.all()
         return posts
+    
 class UpdatedeletApiview(RetrieveUpdateDestroyAPIView):
     queryset = UserPosts.objects.all()
     serializer_class = SerializersUserpost
@@ -70,3 +71,13 @@ class UpdatedeletApiview(RetrieveUpdateDestroyAPIView):
     def get_object(self):
         obje =  UserPosts.objects.get(id = self.kwargs['pk'])
         return obje
+    def delete(self, request, *args, **kwargs):
+        obj = self.get_object()
+        obj.delete()
+        lists = UserPosts.objects.all()
+        serializer = SerializersUserpost(lists,many=True)
+        return Response(
+            serializer.data
+        )
+
+    
