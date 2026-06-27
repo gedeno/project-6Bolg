@@ -8,6 +8,7 @@ class SerializersUserpost(serializers.ModelSerializer):
         fields = "__all__"
         extra_kwargs =  {'owner' : {'read_only':True},'likes' : {'read_only':True}}
 class SerializersComment(serializers.ModelSerializer):
+    owner = serializers.StringRelatedField()
     class Meta:
         model = Comment
         fields = ["usercomment" , "userposts" , "owner"]

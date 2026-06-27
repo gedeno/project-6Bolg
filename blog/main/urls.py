@@ -6,4 +6,6 @@ urlpatterns = [
     path("posts/",views.CreateuserpostApiView.as_view()),
     path('comment/<int:pk>/',views.CommentApisection.as_view()),
     path('postlist/',views.PostlistApiview.as_view()),
+    path('update/<int:pk>' ,views.UpdatedeletApiview.as_view() ),
+    path('Userpost/',views.OnlyUserpostApiView.as_view())
 ]

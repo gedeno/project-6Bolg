@@ -32,6 +32,16 @@ class CreateuserpostApiView(ListCreateAPIView):
         print(self.request.user)
         if serializer.is_valid():
             serializer.save(owner = self.request.user)
+    
+class OnlyUserpostApiView(ListAPIView):
+    queryset = UserPosts.objects.all()
+    serializer_class = SerializersUserpost
+    permission_classes = [IsAuthenticated]
+    def get_queryset(self):
+        objec = UserPosts.objects.filter(owner= self.request.user)
+        return objec
+
+            
 class CommentApisection(ListCreateAPIView):
     queryset = Comment.objects.all()
     serializer_class = SerializersComment
@@ -53,3 +63,7 @@ class PostlistApiview(ListAPIView):
     def get_queryset(self):
         posts = UserPosts.objects.all()
         return posts
+class UpdatedeletApiview(RetrieveUpdateDestroyAPIView):
+    queryset = UserPosts.objects.all()
+    serializer_class = SerializersUserpost
+    permission_classes = [IsAuthenticated]
