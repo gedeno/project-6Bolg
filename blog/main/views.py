@@ -67,3 +67,6 @@ class UpdatedeletApiview(RetrieveUpdateDestroyAPIView):
     queryset = UserPosts.objects.all()
     serializer_class = SerializersUserpost
     permission_classes = [IsAuthenticated]
+    def get_object(self):
+        obje =  UserPosts.objects.get(id = self.kwargs['pk'])
+        return obje
