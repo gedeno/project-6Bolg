@@ -1,5 +1,5 @@
 import api from "../authPages/api";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 
 export const Comment_post = () => {
@@ -13,7 +13,7 @@ export const Comment_post = () => {
             [e.target.name]:e.target.value
         })
     }
-    console.log("wertyui")
+    const naviget = useNavigate()
     const submithandler = (e) =>{
         e.preventDefault()
         console.log(input)
@@ -21,16 +21,34 @@ export const Comment_post = () => {
         .then((Response)=>{
             setinput(Response.data)
             console.log(Response.data)
+            naviget('/home')
 
         }).catch((error)=>{
             console.log(error)
         })
     }
 
+    const [comments , setcomments] = useState([])
+    useEffect(() => {
+        api.get(`/comment/${id}`)
+        .then((response) =>{
+            setcomments(response.data)
+            console.log(response.data)
+        })
+    },[])
 
     return (
         <>
-        <h1>wertyui</h1>
+        <h1>coments</h1>
+        <div>
+            {
+                comments.map((item) => (
+                    <div style={{backgroundColor:"red"}}>
+                        <p>{item.owner} <h1>{item.usercomment}</h1></p>
+                    </div> 
+                ))
+            }
+        </div>
         <form onSubmit={submithandler}>
             <input  name="usercomment"  type="text" onChange={inputhandel} placeholder="comment ...." /> 
             <button  type="submit" >send</button>
