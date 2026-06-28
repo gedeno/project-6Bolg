@@ -56,6 +56,9 @@ class CommentApisection(ListCreateAPIView):
         serializer.is_valid(raise_exception=True)
         serializer.save(owner = self.request.user, userposts=self.get_post())
         return Response(serializer.data)
+
+class commentapilist(ListCreateAPIView):
+    queryset
     
 class PostlistApiview(ListAPIView):
     queryset =  UserPosts.objects.all()
