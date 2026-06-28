@@ -62,10 +62,9 @@ class Commentapilist(ListCreateAPIView):
     serializer_class = SerializersComment
     permission_classes = [IsAuthenticated]
 
-    def get_object(self):
-        obj =  UserPosts.objects.get(id=self.kwargs['pk'])
-        com = Comment.objects.get( userposts = obj )
-        return com
+    def get_queryset(self):
+        obj =  UserPosts.objects.get(id=self.kwargs['pk']) 
+        return Comment.objects.filter(userposts = obj)
     
 class PostlistApiview(ListAPIView):
     queryset =  UserPosts.objects.all()
