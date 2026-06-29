@@ -66,17 +66,23 @@ class Commentapilist(ListCreateAPIView):
         obj =  UserPosts.objects.get(id=self.kwargs['pk']) 
         return Comment.objects.filter(userposts = obj)
     
-class PostlistApiview(ListAPIView):
+class PostlistApiview(ListCreateAPIView):
     queryset =  UserPosts.objects.all()
     serializer_class = SerializersUserpost
     def get_queryset(self):
         posts = UserPosts.objects.all()
         return posts
+    def perform_create(self, serializer):
+        return super().perform_create(serializer)
+    
+    
     
 class UpdatedeletApiview(RetrieveUpdateDestroyAPIView):
     queryset = UserPosts.objects.all()
     serializer_class = SerializersUserpost
     permission_classes = [IsAuthenticated]
+    http_method_names = RetrieveUpdateDestroyAPIView.http_method_names + ['like','likescount']
+
     def get_object(self):
         obje =  UserPosts.objects.get(id = self.kwargs['pk'])
         return obje
@@ -89,4 +95,19 @@ class UpdatedeletApiview(RetrieveUpdateDestroyAPIView):
             serializer.data
         )
 
-    
+    def like(self, request, *args, **kwargs):
+        post = self.get_object()
+        l = post.likes
+        likes = post.likes.all()
+        if self.request.user in likes:
+            l.remove(self.request.user)
+        else:
+            l.add(self.request.user)
+        
+        return Response({"like" : likes.count()})
+    def likescount(self, request, *args, **kwargs):
+        li = self.get_object()
+        likess = li.likes.all()
+        Co =  likess.count()
+        return Response({"like":Co})
+        

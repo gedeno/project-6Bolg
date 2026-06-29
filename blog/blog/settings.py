@@ -61,6 +61,17 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
 ]
 
+CORS_ALLOW_METHODS = (
+    "DELETE",
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT",
+    "LIKE",
+    "LIKESCOUNT",
+)
+
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     'django.middleware.security.SecurityMiddleware',
