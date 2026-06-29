@@ -1,6 +1,7 @@
 import { useState ,useEffect } from "react"
 import api from "../authPages/api"
 import { useNavigate , Link} from "react-router-dom"
+import { Likes_manage } from "./Llkes"
 
 export const Homepage = () =>{
     const [posts , setPosts] = useState([])
@@ -18,16 +19,15 @@ export const Homepage = () =>{
         navigate('/comment/:')
     }
 
+    
+
     return (
         <>
         <h1>well come to home page</h1>
         {
         posts.map((item)=>(
-            <div style={{backgroundColor:'black',margin:"20px"}}>
-                <img style={{width:'100px'}} src={item.image} alt="wertyu" />,
-                <h1>discription:{item.discription}</h1>
-                <Link to={`/comment/${item.id}`}>comment</Link>
-            </div>
+            <Likes_manage item = {item} />
+            
              
         ))
         }

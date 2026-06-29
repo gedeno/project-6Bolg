@@ -30,7 +30,7 @@ export const Comment_post = () => {
 
     const [comments , setcomments] = useState([])
     useEffect(() => {
-        api.get(`/comment/${id}`)
+        api.get(`/commentlist/${id}`)
         .then((response) =>{
             setcomments(response.data)
             console.log(response.data)
@@ -46,9 +46,9 @@ export const Comment_post = () => {
                     <div style={{backgroundColor:"red"}}>
                         <p>{item.owner} <h1>{item.usercomment}</h1></p>
                     </div> 
-                ))
-            }
+                ))}
         </div>
+        
         <form onSubmit={submithandler}>
             <input  name="usercomment"  type="text" onChange={inputhandel} placeholder="comment ...." /> 
             <button  type="submit" >send</button>

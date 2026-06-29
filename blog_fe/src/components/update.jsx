@@ -51,6 +51,7 @@ export const PostUpdata  = ({item}) =>{
                 <label >imag</label>
                 <input type="file" name="image" id="" onChange={inputImagehandler} /><br />
                 <button type="submit">update</button>
+                
             </form>
             </div>
             :
